@@ -59,3 +59,48 @@
 /* Match the published Webflow page: intro sits flush left, nav links share one style */
 .hx-intro{grid-column-start:1}
 .nav-bar .about{font-size:16px;letter-spacing:0em}
+
+/* Case study layer: sections inside each case study, and the section list under the active project in the Index */
+.cs-main{row-gap:0}
+.cs-main>.cs-lead{padding-bottom:28px}
+.cs-sec{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:start;padding:16px 0 30px 0;border-top:1px solid rgba(23,23,23,0.16);scroll-margin-top:24px}
+.cs-sec>.cs-flabel{grid-column:1;grid-row:1 / span 40;margin:0;font-size:.75rem;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.cs-sec>:not(.cs-flabel){grid-column:2;margin-top:0}
+.cs-sec>.cs-fh:not(:first-of-type){margin-top:10px}
+@media (max-width:991px){.cs-sec{grid-template-columns:minmax(0,1fr)}.cs-sec>.cs-flabel{grid-column:1;grid-row:auto}.cs-sec>:not(.cs-flabel){grid-column:1}}
+.hx-sub{display:none;margin:0;padding:0}
+@media (min-width:992px){
+  .hx-sub.is-open{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,3fr) minmax(0,1fr);column-gap:16px;padding:2px 0 12px 0;animation:hxsub .35s cubic-bezier(.2,.7,.2,1)}
+  .hx-sublist{grid-column:2 / span 3;display:flex;flex-direction:column;row-gap:7px}
+}
+.hx-sublink{position:relative;display:block;padding-left:14px;color:#aaaaaa;font-size:.8125rem;line-height:1.2;text-decoration:none;transition:color 150ms}
+.hx-sublink::before{content:"";position:absolute;left:0;top:.45em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0;transition:opacity 150ms}
+.hx-sublink:hover{color:#111111}
+.hx-sublink.is-on{color:#111111}
+.hx-sublink.is-on::before{opacity:1}
+@keyframes hxsub{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Case-study layer refinements: headline hierarchy, sentence case, contrast */
+.cs-write{text-transform:none}
+.cs-sec>.cs-fh{font-size:1.125rem;line-height:1.25;font-weight:500;letter-spacing:-0.025em;color:#111}
+.cs-sec>.cs-fh+.cs-p{margin-top:-6px}
+.cs-sec>.cs-flabel{color:#6b6b6b}
+.hx-sublink{color:#6b6b6b}
+.hx-sublink:hover,.hx-sublink.is-on,.hx-sublink:focus-visible{color:#111}
+.hx-sublink:focus-visible{outline:1px solid #111;outline-offset:2px}
+
+/* Index row signal: + closed, minus when its case study is open */
+.hx-rname::after{content:"+";display:inline-block;margin-left:8px;color:#6b6b6b;font-weight:400;transition:color 150ms}
+.hx-row:hover .hx-rname::after{color:#111}
+.hx-row.is-expanded .hx-rname::after{content:"\2212";color:#111}
+
+/* Mobile section bar */
+.cs-chips{display:none}
+@media (max-width:991px){
+  .cs-chips{display:flex;position:sticky;top:-44px;z-index:5;gap:8px;overflow-x:auto;margin:-44px -4vw 14px -4vw;padding:48px 4vw 10px 4vw;background:#f2f2f2;border-bottom:1px solid rgba(23,23,23,0.16);scrollbar-width:none}
+  .cs-chips::-webkit-scrollbar{display:none}
+  .cs-chip{flex:0 0 auto;padding:7px 12px;border:1px solid rgba(23,23,23,0.2);border-radius:999px;font-size:.8125rem;line-height:1;color:#6b6b6b;text-decoration:none;white-space:nowrap}
+  .cs-chip.is-on{background:#111;border-color:#111;color:#f2f2f2}
+  .cs-chip:focus-visible{outline:2px solid #111;outline-offset:2px}
+  .cs-sec{scroll-margin-top:70px}
+}
