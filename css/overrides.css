@@ -105,3 +105,19 @@
   .cs-chip:focus-visible{outline:2px solid #111;outline-offset:2px}
   .cs-sec{scroll-margin-top:70px}
 }
+
+/* Strategy / Design switch */
+.hx-lanes{display:flex;gap:8px;margin:0 0 18px 0}
+.hx-lane{appearance:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(23,23,23,0.14);border-radius:999px;background:#fafafa;color:#111;font:inherit;font-size:.875rem;line-height:1;text-transform:none;cursor:pointer;transition:background-color 150ms,color 150ms,border-color 150ms}
+.hx-lane span{color:#6b6b6b;font-variant-numeric:tabular-nums}
+.hx-lane:hover{border-color:#111}
+.hx-lane.is-on{background:#111;border-color:#111;color:#f2f2f2}
+.hx-lane.is-on span{color:#aaa}
+.hx-lane:focus-visible{outline:2px solid #111;outline-offset:2px}
+.hx-lanes--top{display:none}
+@media (max-width:991px){.hx-lanes--top{display:flex;margin:16px 0 8px 0}.hx-lanes--idx{display:none}}
+.hx-index:not([data-lane="strategy"]) [data-lane="strategy"]{display:none!important}
+.hx-index[data-lane="strategy"] .hx-row:not([data-lane="strategy"]),.hx-index[data-lane="strategy"] .hx-sub:not([data-lane="strategy"]){display:none!important}
+.cs-x{color:#111;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cs-x:hover{text-decoration-thickness:2px}
+#hx-rensa .hx-frame{aspect-ratio:16/10}
