@@ -150,6 +150,8 @@
     });
     window.addEventListener('click',function(e){
       var t=e.target;if(!t.closest){return}
+      var rw=t.closest('.hx-row[data-case]');
+      if(rw&&e.isTrusted&&rw.getAttribute('data-case')===caseOpen()){e.preventDefault();e.stopPropagation();closeView();return}
       var a=t.closest('[data-go]');
       if(a){
         var row=idx.querySelector('.hx-row[data-case="'+a.getAttribute('data-go')+'"]');if(!row){return}
